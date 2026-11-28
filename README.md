@@ -1,6 +1,6 @@
 # Phygital Wellness
 
-Five calm, playful activities that use a phone’s sensors, for anyone from children to grandparents. Free, offline, no accounts,
+Six calm, playful activities that use a phone’s sensors, for anyone from children to grandparents. Free, offline, no accounts,
 and nothing leaves the phone. Built with ImpactShala’s mission in mind: children’s learning, wellbeing and belonging.
 
 | Activity | What you do | Sensor | On a computer |
@@ -10,6 +10,7 @@ and nothing leaves the phone. Built with ImpactShala’s mission in mind: childr
 | **Exaggerades** | Charades with the phone on your forehead: act out a **feeling**, or **something people do together**, and over-act it. Tilt down when guessed, up to pass. A discussion prompt follows each round. | Tilt; camera optional (live only, never saved) | Arrow keys or tap the screen |
 | **Tilt and Count** | Tilt to roll a ball into the right answer: adding to 10, adding and taking away to 20, or times tables. | Tilt | Arrow keys, or drag the ball |
 | **Kindness Dice** | Shake to roll the day’s kindness challenge, then count each kind act done. | Shake | Tap the dice |
+| **Quiet Critters** | Keep the room quiet so a sleeping animal stays asleep. Choose from 16 animals (light sleepers wake more easily), count down from a set time or count up to the quietest stretch, and set the loudness threshold. Each animal has a fact about its hearing or sleep. | Microphone, as a sound level meter (approximate; phones aren’t calibrated) | The same, with a laptop microphone |
 
 ## Privacy and safeguarding
 - Nothing is sent anywhere: no analytics, accounts or uploads. Progress (steps, breaths, kind acts) is kept in the browser on that phone.
