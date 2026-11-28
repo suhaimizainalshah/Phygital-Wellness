@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phygital Wellness: breathe, move, play, be kind</title>
+<meta name="description" content="Five calm, playful activities that use your phone’s sensors: breathe with a banyan tree, walk for the Global Goals, act out feelings, tilt to count, and roll a kindness dice. Free, offline, no accounts.">
+<meta name="theme-color" content="#3f7f6e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --sky:#eaf4f3;--surface:#ffffff;--ink:#1f3a35;--muted:#5d726d;--line:#d4e3df;
+  --sage:#3f7f6e;--sage-soft:#dcefe9;--leaf:#6aa86f;--sand:#f3e6cf;--sun:#e7b75f;--rose:#e58f7f;--sea:#5b9bc4;
+  --round:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{--sky:#11201d;--surface:#182b27;--ink:#e6f2ef;--muted:#a7bfb9;--line:#2a443e;--sage:#7cc3ae;--sage-soft:#1f3a33;--leaf:#8cc78f;--sand:#3a3122;--sun:#e9c27a;--rose:#ef9f90;--sea:#86b9db}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--sky);color:var(--ink);font:17px/1.55 var(--round)}
+body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(231,183,95,.18),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(91,155,196,.16),transparent 60%),var(--sky);background-attachment:fixed}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--sage)}
+.btn{border:0;border-radius:999px;padding:.75rem 1.3rem;font-weight:800;background:var(--sage);color:#fff;box-shadow:0 6px 16px rgba(63,127,110,.25)}
+@media (prefers-color-scheme:dark){.btn{color:#0e1d1a}}
+.btn.soft{background:var(--sage-soft);color:var(--ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tile:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto;padding:1rem 1.1rem 3rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(8px)}
+.top .back{border:0;background:var(--surface);border-radius:999px;width:2.6rem;height:2.6rem;font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1{font-size:1.15rem}
+.top .sp{margin-left:auto;display:flex;gap:.4rem}
+.iconbtn{border:0;background:var(--surface);border-radius:999px;padding:.45rem .7rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.hero{text-align:center;padding:1.5rem 0 .5rem}
+.hero h1{font-size:clamp(2rem,8vw,2.8rem)}
+.hero p{color:var(--muted);margin:.4rem auto 0;max-width:30rem}
+.tiles{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin-top:1.3rem}
+.tile{display:flex;gap:.9rem;align-items:center;text-align:left;border:0;background:var(--surface);border-radius:22px;padding:1rem;box-shadow:0 8px 24px rgba(31,58,53,.08);transition:transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ic{width:3.4rem;height:3.4rem;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;flex:none}
+.tile b{display:block;font-size:1.08rem}.tile span{display:block;font-size:.88rem;color:var(--muted)}
+.tile small{display:inline-block;margin-top:.3rem;font-size:.72rem;font-weight:800;color:var(--ink);background:var(--sage-soft);border-radius:999px;padding:.05rem .5rem}
+.card{background:var(--surface);border-radius:22px;padding:1.1rem;box-shadow:0 8px 24px rgba(31,58,53,.07);margin:.9rem 0}
+.note{font-size:.88rem;color:var(--muted)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.seg{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0}
+.seg button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:.45rem .9rem;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--sage);background:var(--sage-soft)}
+.big{font-size:clamp(2.2rem,10vw,3.6rem);font-weight:900;line-height:1}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:.6rem 1rem;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+/* banyan */
+.tree{display:block;width:min(100%,25rem);margin:0 auto;overflow:visible}
+.tree .canopy{transform-origin:200px 170px;transition:transform 1.2s ease-in-out}
+.tree .sway{transform-origin:200px 330px;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.seed{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--sun);pointer-events:none;animation:drift 3.2s ease-out forwards}
+@keyframes drift{to{transform:translate(var(--dx),-180px) rotate(240deg);opacity:0}}
+.phase{font-size:1.6rem;font-weight:900;min-height:2.2rem}
+.ring{height:.55rem;border-radius:999px;background:var(--sage-soft);overflow:hidden;margin:.6rem auto;max-width:20rem}.ring i{display:block;height:100%;width:0;background:var(--sage);transition:width .25s linear}
+.stage{position:relative}
+/* steps */
+.stepnum{font-size:clamp(3rem,16vw,5rem);font-weight:900;line-height:1;color:var(--sage)}
+.path{height:1rem;border-radius:999px;background:var(--sage-soft);overflow:hidden;margin:.7rem 0}.path i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .4s}
+.facts{display:grid;gap:.6rem;margin-top:.6rem}
+.fact{border-left:6px solid var(--c,#3f7f6e);background:var(--surface);border-radius:14px;padding:.7rem .9rem;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.fact b{display:block}.fact.locked{opacity:.55;border-left-color:var(--line)}
+.fact .goal{font-size:.78rem;font-weight:800;color:var(--muted)}
+/* exaggerades */
+.play{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:var(--sage);color:#fff;padding:1rem;user-select:none;-webkit-user-select:none}
+.play.ok{background:#3c9a5f}.play.pass{background:#d39a3c}
+.play video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;transform:scaleX(-1)}
+.play .word{position:relative;font-size:clamp(2.6rem,12vw,6rem);font-weight:900;line-height:1.05;padding:0 .5rem;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.play .meta{position:absolute;top:calc(env(safe-area-inset-top,0) + .8rem);left:0;right:0;display:flex;justify-content:space-between;padding:0 1.2rem;font-weight:800;font-size:1.2rem}
+.play .hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0) + .8rem);left:0;right:0;font-size:.95rem;opacity:.9}
+.play .zone{position:absolute;left:0;right:0;height:50%;border:0;background:transparent;color:transparent}
+.play .zone.t{top:0}.play .zone.b{bottom:0}
+.play .stop{position:absolute;top:calc(env(safe-area-inset-top,0) + 3rem);right:1rem;z-index:3;background:rgba(0,0,0,.25);color:#fff;border:0;border-radius:999px;padding:.4rem .8rem;font-weight:700}
+.results li{margin:.2rem 0}
+/* maze */
+canvas.maze{display:block;width:100%;max-width:30rem;aspect-ratio:1;margin:0 auto;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);touch-action:none}
+.q{font-size:clamp(1.8rem,8vw,2.6rem);font-weight:900;text-align:center;margin:.3rem 0}
+/* kindness dice */
+.tray{display:grid;place-items:center;min-height:11rem;perspective:700px;cursor:pointer;border-radius:26px;border:3px dashed var(--line);margin:.6rem 0;background:radial-gradient(circle at 50% 40%,rgba(231,183,95,.2),transparent 70%)}
+.cube{width:96px;height:96px;position:relative;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.05)}
+.face{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;font-size:2.6rem;background:var(--surface);border:3px solid var(--sage);backface-visibility:hidden}
+.f1{transform:translateZ(48px)}.f2{transform:rotateY(90deg) translateZ(48px)}.f3{transform:rotateX(90deg) translateZ(48px)}.f4{transform:rotateX(-90deg) translateZ(48px)}.f5{transform:rotateY(-90deg) translateZ(48px)}.f6{transform:rotateY(180deg) translateZ(48px)}
+.challenge{font-size:clamp(1.3rem,5.5vw,1.8rem);font-weight:900;text-align:center;min-height:3.5rem}
+@media (prefers-reduced-motion:reduce){.tree .sway,.seed{animation:none}.tree .canopy,.cube{transition:none}}
+h1[tabindex="-1"]:focus{outline:none}   /* headings receive focus after moving between activities, for screen readers; no box needed */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{font-size:.82rem;color:var(--muted);text-align:center;padding:1rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);},app=$('app');
+var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var KEY='phygital-wellness-v1';
+var store=(function(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}})();
+store=Object.assign({sound:true,steps:0,stepsDay:'',breaths:0,kind:{},exaggSwap:false},store);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},2400);}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function today(){return new Date().toISOString().slice(0,10);}
+var cleanup=[];function onLeave(f){cleanup.push(f);}
+function leave(){cleanup.splice(0).forEach(function(f){try{f();}catch(e){}});}
+
+/* ---------- soft sound, made in the browser ---------- */
+var Snd=(function(){
+  var ctx=null;function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();}if(ctx.state==='suspended')ctx.resume();return ctx;}
+  function tone(f,t0,dur,type,vol,attack){var c=ac();if(!c||!store.sound)return;var o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+    o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(vol||.08,c.currentTime+t0+(attack||.02));g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t0+dur);
+    o.connect(lp).connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.1);}
+  return {unlock:ac,
+    inhale:function(d){tone(220,0,d,'sine',.05,d*.8);tone(330,0,d,'sine',.025,d*.8);},
+    exhale:function(d){tone(196,0,d,'sine',.05,.3);tone(294,0,d,'sine',.02,.3);},
+    chime:function(){[784,988,1175].forEach(function(f,i){tone(f,i*.18,1.4,'sine',.06);});},
+    pop:function(){tone(660,0,.12,'triangle',.06);},
+    ok:function(){tone(659,0,.18,'triangle',.08);tone(988,.1,.28,'triangle',.08);},
+    pass:function(){tone(392,0,.2,'sine',.06);tone(330,.1,.25,'sine',.05);},
+    tick:function(){tone(880,0,.05,'sine',.03);},
+    rattle:function(){for(var i=0;i<6;i++)tone(300+Math.random()*500,i*.06,.05,'square',.02);},
+    win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.12,.5,'triangle',.07);});}};
+})();
+
+/* ---------- sensors: motion and orientation, with the permission iPhones ask for ---------- */
+var Sensors={
+  ok:false,
+  ask:function(cb){
+    var done=function(ok){Sensors.ok=ok;cb(ok);};
+    var M=window.DeviceMotionEvent,O=window.DeviceOrientationEvent;
+    /* iPhones ask permission; other browsers may not, or may refuse quietly. Either way the app listens: if no motion arrives, nothing happens. */
+    if(M&&typeof M.requestPermission==='function'){
+      M.requestPermission().then(function(r){if(r!=='granted')toast('If nothing moves, allow motion and orientation for this site in your settings.');
+        if(O&&typeof O.requestPermission==='function')O.requestPermission().then(function(){done(true);}).catch(function(){done(true);});else done(true);}).catch(function(){done(true);});
+    } else done(!!(M||O));
+  },
+  on:function(type,f){window.addEventListener(type,f);onLeave(function(){window.removeEventListener(type,f);});}
+};
+/* keep the screen awake during an activity, where the browser allows it */
+var lock=null;function wake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l;onLeave(function(){try{l.release();}catch(e){}});}).catch(function(){});}catch(e){}}
+
+/* ---------- home ---------- */
+var MODULES=[
+ ['breathe','🌳','Breathing Banyan','Breathe slowly with a tree that breathes with you.','Microphone or motion, optional','#dcefe9'],
+ ['steps','👣','Steps for the Goals','Every 500 steps unlocks a fact about the Global Goals.','Step counting','#f3e6cf'],
+ ['exagg','🎭','Exaggerades','Charades with the phone on your forehead: feelings, and things we do together.','Tilt, and camera if you like','#fde2dc'],
+ ['maze','🧮','Tilt and Count','Tilt to roll the ball into the right answer.','Tilt','#e0ecf7'],
+ ['kind','🎲','Kindness Dice','Shake to roll a kindness challenge for the day.','Shake','#fff0cc']];
+function header(title){return '<header class="top"><button class="back" id="back" aria-label="Back to all activities">←</button><h1>'+esc(title)+'</h1><div class="sp"><button class="iconbtn" id="snd" aria-pressed="'+(!store.sound)+'" aria-label="'+(store.sound?'Turn sound off':'Turn sound on')+'">'+(store.sound?'🔈':'🔇')+'</button></div></header>';}
+function wireHeader(){$('back').onclick=function(){location.hash='';};var s=$('snd');s.onclick=function(){store.sound=!store.sound;save();s.textContent=store.sound?'🔈':'🔇';s.setAttribute('aria-pressed',String(!store.sound));s.setAttribute('aria-label',store.sound?'Turn sound off':'Turn sound on');if(store.sound){Snd.unlock();Snd.pop();}};}
+function home(){
+  app.innerHTML='<main class="wrap"><div class="hero"><svg viewBox="0 0 400 345" class="tree" style="width:9rem" aria-hidden="true">'+treeSVG(0.8)+'</svg><h1>Phygital Wellness</h1><p>Five calm, playful activities that use your phone: breathe, move, play together and be kind. Free, with no accounts, and nothing leaves your phone.</p></div>'+
+    '<div class="tiles">'+MODULES.map(function(m){return '<button class="tile" data-go="'+m[0]+'"><span class="ic" style="background:'+m[5]+'" aria-hidden="true">'+m[1]+'</span><span><b>'+m[2]+'</b><span>'+m[3]+'</span><small>'+m[4]+'</small></span></button>';}).join('')+'</div>'+
+    '<div class="card"><h2 style="font-size:1.1rem">Good to know</h2><p class="note">Made for phones: shaking, tilting and step counting use its motion sensors. On a computer, each activity has buttons or keys instead. The microphone and camera are used only while you play, and nothing is recorded or sent anywhere.</p>'+
+    '<p class="note">For classrooms: one teacher’s phone is enough for most activities. Never film children without the school’s permission.</p></div>'+
+    '<footer>Phygital Wellness · an <a href="https://aibenar.dev/">AI Benar</a> project · pairs well with <a href="https://aibenar.dev/brain-boost-timer/">Brain Boost Timer (BBT)</a></footer></main>';
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){Snd.unlock();location.hash=b.dataset.go;};});
+}
+function treeSVG(scale){
+  return '<g class="sway"><path d="M190 330 C188 270 186 230 176 200 L224 200 C214 230 212 270 210 330 Z" fill="#8a6a4a"/>'+
+    '<path d="M196 300 C180 310 168 322 160 332 M204 300 C220 310 232 322 240 332 M186 250 C170 262 160 290 156 318 M214 250 C230 262 240 290 244 318" stroke="#8a6a4a" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+    '<g class="canopy" id="canopy"><ellipse cx="200" cy="160" rx="150" ry="95" fill="#6aa86f"/><ellipse cx="130" cy="150" rx="80" ry="62" fill="#7bb97d"/><ellipse cx="270" cy="150" rx="80" ry="62" fill="#7bb97d"/>'+
+    '<ellipse cx="200" cy="110" rx="95" ry="60" fill="#8cc78f"/><circle cx="150" cy="120" r="7" fill="#e7b75f"/><circle cx="250" cy="135" r="6" fill="#e7b75f"/><circle cx="205" cy="90" r="6" fill="#e7b75f"/><circle cx="180" cy="175" r="5" fill="#e7b75f"/><circle cx="265" cy="185" r="5" fill="#e7b75f"/></g></g>';
+}
+
+/* ---------- 1. Breathing Banyan ---------- */
+function breathe(){
+  var mode='guide',mins=1;
+  app.innerHTML=header('Breathing Banyan')+'<main class="wrap"><div class="center"><p class="note">Choose a way to breathe. Each takes a minute or two.</p>'+
+    '<div class="seg" role="group" aria-label="Way to breathe"><button data-m="guide" aria-pressed="true">Breathe with the tree</button><button data-m="blow" aria-pressed="false">Blow the seeds</button><button data-m="tummy" aria-pressed="false">Tummy breathing</button></div>'+
+    '<div class="seg" role="group" aria-label="How long"><button data-t="1" aria-pressed="true">1 minute</button><button data-t="2" aria-pressed="false">2 minutes</button><button data-t="3" aria-pressed="false">3 minutes</button></div></div>'+
+    '<div class="stage" id="stage"><svg viewBox="0 0 400 340" class="tree" aria-hidden="true">'+treeSVG(1)+'</svg></div>'+
+    '<div class="center"><p class="phase" id="phase" aria-live="polite"></p><div class="ring" aria-hidden="true"><i id="prog"></i></div><p class="note" id="how"></p><button class="btn" id="go">Start</button></div>'+
+    '<div class="card"><p class="note" style="margin:0">Breathing out for longer than you breathe in helps the body settle. If you feel dizzy, stop and breathe normally. Total breaths so far: <b id="total">'+store.breaths+'</b>.</p></div></main>';
+  wireHeader();
+  var HOW={guide:'Breathe in as the tree grows, and out as it settles: in for 4, hold for 2, out for 6.',blow:'Allow the microphone, then blow gently towards your phone or computer to send the seeds flying. Nothing is recorded.',tummy:'For phones: lie down and rest your phone on your tummy. As you breathe in, your tummy rises and the tree grows.'};
+  function sel(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(val)));});}
+  document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;sel('data-m',mode);$('how').textContent=HOW[mode];};});
+  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){mins=+b.dataset.t;sel('data-t',mins);};});
+  $('how').textContent=HOW.guide;
+  var canopy=$('canopy'),running=false,timers=[];
+  function grow(f,secs){canopy.style.transition='transform '+secs+'s ease-in-out';canopy.style.transform='scale('+f+')';}
+  function stopAll(){running=false;timers.forEach(clearTimeout);timers=[];grow(1,1);$('go').textContent='Start';}
+  onLeave(stopAll);
+  function finish(){var n=store.breaths;stopAll();$('phase').textContent='Well done. How do you feel now?';Snd.chime();buzz([40,60,40]);$('total').textContent=n;$('prog').style.width='100%';}
+  function count(){store.breaths++;save();$('total').textContent=store.breaths;}
+  $('go').onclick=function(){
+    if(running){stopAll();$('phase').textContent='Paused.';return;}
+    Snd.unlock();running=true;$('go').textContent='Stop';wake();var end=Date.now()+mins*60000,start=Date.now();
+    var tick=setInterval(function(){if(!running){clearInterval(tick);return;}var p=Math.min(1,(Date.now()-start)/(mins*60000));$('prog').style.width=(p*100)+'%';if(p>=1){clearInterval(tick);finish();}},250);onLeave(function(){clearInterval(tick);});
+    if(mode==='guide'){
+      (function cycle(){if(!running||Date.now()>end)return;
+        $('phase').textContent='Breathe in…';grow(1.12,4);Snd.inhale(4);buzz(20);
+        timers.push(setTimeout(function(){if(!running)return;$('phase').textContent='Hold…';},4000));
+        timers.push(setTimeout(function(){if(!running)return;$('phase').textContent='Breathe out…';grow(.94,6);Snd.exhale(6);buzz(20);},6000));
+        timers.push(setTimeout(function(){if(!running)return;count();cycle();},12000));})();
+    } else if(mode==='blow'){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('This browser can’t use the microphone. Try “Breathe with the tree”.');return stopAll();}
+      $('phase').textContent='Blow gently…';
+      navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}}).then(function(stream){
+        var c=Snd.unlock();if(!c){stream.getTracks().forEach(function(t){t.stop();});return;}
+        var src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=1024;src.connect(an);var buf=new Uint8Array(an.fftSize),blowing=false,quietSince=Date.now(),lastSeed=0;
+        onLeave(function(){stream.getTracks().forEach(function(t){t.stop();});});
+        (function loop(){if(!running){stream.getTracks().forEach(function(t){t.stop();});return;}
+          an.getByteTimeDomainData(buf);var sum=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v;}var rms=Math.sqrt(sum/buf.length);
+          if(rms>0.08){grow(1+Math.min(.18,rms),.3);if(Date.now()-lastSeed>120){seed();lastSeed=Date.now();}if(!blowing){blowing=true;$('phase').textContent='Lovely and slow…';}}
+          else{if(blowing&&Date.now()-quietSince>600){blowing=false;count();$('phase').textContent='Breathe in through your nose… then blow again.';}if(rms<=0.08)quietSince=blowing?quietSince:Date.now();grow(1,.8);}
+          if(rms>0.08)quietSince=Date.now();
+          requestAnimationFrame(loop);})();
+      }).catch(function(){toast('The microphone wasn’t allowed. You can still breathe with the tree.');stopAll();});
+    } else {
+      Sensors.ask(function(ok){
+        if(!ok){toast('This device has no motion sensor. Try “Breathe with the tree”.');return stopAll();}
+        $('phase').textContent='Rest the phone on your tummy, and breathe slowly…';var base=null,last=0,rising=false,peakT=0;
+        Sensors.on('devicemotion',function(e){var a=e.accelerationIncludingGravity;if(!a||a.z==null)return;var z=a.z;base=base==null?z:base*.98+z*.02;var d=z-base;
+          grow(1+Math.max(-.06,Math.min(.14,d*.9)),.4);
+          if(d>.04&&!rising){rising=true;$('phase').textContent='Breathing in…';}
+          if(d<-.02&&rising&&Date.now()-peakT>1500){rising=false;peakT=Date.now();count();$('phase').textContent='Breathing out…';}});
+      });
+    }
+  };
+  function seed(){var st=$('stage');if(!st||REDUCED)return;var s=document.createElement('i');s.className='seed';s.style.left=(40+Math.random()*20)+'%';s.style.top=(25+Math.random()*25)+'%';s.style.setProperty('--dx',(Math.random()*240-120)+'px');st.appendChild(s);setTimeout(function(){s.remove();},3300);Snd.tick();}
+}
+
+/* ---------- 2. Steps for the Goals: facts paraphrased from the official UN Sustainable Development Goal targets ---------- */
+var GOALS=[
+ ['4','Quality Education','#c5192d','By 2030, the Global Goals aim for all girls and boys to complete free, fair and good-quality primary and secondary education.'],
+ ['3','Good Health and Well-being','#4c9f38','One target is to reduce early deaths from non-communicable diseases by a third, and to promote mental health and well-being.'],
+ ['17','Partnerships for the Goals','#19486a','The Goals call for partnerships between governments, businesses and communities, sharing knowledge, skills and resources.'],
+ ['4','Quality Education','#c5192d','A target is for all children to have good early childhood development, care and pre-primary education, so they are ready for school.'],
+ ['3','Good Health and Well-being','#4c9f38','The Goals aim to strengthen the prevention and treatment of substance abuse, including harmful use of alcohol.'],
+ ['4','Quality Education','#c5192d','Schools should be safe, non-violent, inclusive and effective places to learn, sensitive to children, disability and gender.'],
+ ['17','Partnerships for the Goals','#19486a','The Goals encourage countries to help each other build the skills and capacity needed to reach every goal.'],
+ ['4','Quality Education','#c5192d','A target is for all young people, and many adults, to be able to read, write and count.'],
+ ['3','Good Health and Well-being','#4c9f38','The Goals aim for everyone to have health care they can afford, including essential medicines and vaccines.'],
+ ['4','Quality Education','#c5192d','The Goals call for many more qualified teachers, especially in the least developed countries.'],
+ ['3','Good Health and Well-being','#4c9f38','A target is to halve deaths and injuries from road traffic accidents.'],
+ ['4','Quality Education','#c5192d','Education should teach the skills to live sustainably: human rights, gender equality, peace, global citizenship and respect for cultural diversity.'],
+ ['17','Partnerships for the Goals','#19486a','Good data helps: the Goals call for better, more timely information, broken down by income, gender, age and disability.'],
+ ['4','Quality Education','#c5192d','The Goals aim to end gender gaps in education, and give equal access to people with disabilities, indigenous peoples and children in vulnerable situations.'],
+ ['3','Good Health and Well-being','#4c9f38','The Goals aim to end preventable deaths of newborns and children under 5.'],
+ ['17','Partnerships for the Goals','#19486a','All 193 UN member states adopted the 17 Global Goals in 2015, to reach by 2030. Every step counts.']];
+var STEP=500;
+function steps(){
+  if(store.stepsDay!==today()){store.stepsDay=today();store.stepsToday=0;save();}
+  app.innerHTML=header('Steps for the Goals')+'<main class="wrap"><div class="card center"><p class="note" style="margin:0">Steps today</p><div class="stepnum" id="num" aria-live="polite">'+(store.stepsToday||0)+'</div>'+
+    '<div class="path" aria-hidden="true"><i id="bar"></i></div><p class="note" id="next"></p><div class="row" style="justify-content:center"><button class="btn" id="walk">Start walking</button><button class="btn soft" id="add">Add a class walk</button></div>'+
+    '<p class="note">Keep the app open while you walk: phones pause step counting when the screen is off. All time total: <b id="all">'+store.steps+'</b> steps.</p></div>'+
+    '<h2 style="font-size:1.1rem;margin-top:1.2rem">Facts you have unlocked</h2><p class="note">Every '+STEP+' steps unlocks the next fact about the Global Goals, on education, health and partnerships.</p><div class="facts" id="facts"></div></main>';
+  wireHeader();
+  function draw(){var t=store.steps,n=Math.min(GOALS.length,Math.floor(t/STEP));$('num').textContent=store.stepsToday||0;$('all').textContent=t;
+    var into=t%STEP;$('bar').style.width=(n>=GOALS.length?100:into/STEP*100)+'%';$('next').textContent=n>=GOALS.length?'You have unlocked every fact. Keep walking for your health!':(STEP-into)+' steps to the next fact';
+    $('facts').innerHTML=GOALS.map(function(g,i){var open=i<n;return '<div class="fact'+(open?'':' locked')+'" style="--c:'+g[2]+'"><span class="goal">Goal '+g[0]+': '+esc(g[1])+'</span><b>'+(open?esc(g[3]):'Walk '+((i+1)*STEP-t)+' more steps to unlock')+'</b></div>';}).join('');}
+  function addSteps(k){var before=Math.floor(store.steps/STEP);store.steps+=k;store.stepsToday=(store.stepsToday||0)+k;save();var after=Math.floor(store.steps/STEP);
+    if(after>before&&before<GOALS.length){Snd.win();buzz([50,40,50]);toast('New fact unlocked: Goal '+GOALS[Math.min(after,GOALS.length)-1][0]+'!');}draw();}
+  draw();
+  var walking=false;
+  $('walk').onclick=function(){
+    if(walking){walking=false;$('walk').textContent='Start walking';leave();wireAgain();return;}
+    Sensors.ask(function(ok){
+      if(!ok){toast('No motion sensor here. Use “Add a class walk” instead.');return;}
+      walking=true;$('walk').textContent='Stop';wake();toast('Counting your steps…');
+      /* a step is a peak in how hard the phone is moving, at most about three a second */
+      var avg=9.8,lastStep=0,above=false;
+      Sensors.on('devicemotion',function(e){var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;var m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);avg=avg*.95+m*.05;var d=m-avg,now=Date.now();
+        if(d>1.6&&!above&&now-lastStep>300){above=true;lastStep=now;addSteps(1);if(store.steps%100===0)Snd.tick();}if(d<.4)above=false;});
+    });
+  };
+  function wireAgain(){wireHeader();}
+  $('add').onclick=function(){var v=prompt('How many steps did the class walk? (A typical school field is about 400 steps round.)','400');var k=parseInt(v,10);if(k>0&&k<100000)addSteps(k);};
+}
+
+/* ---------- 3. Exaggerades: forehead charades for social and emotional learning ---------- */
+var DECKS={
+ feelings:{name:'Feelings',hint:'Act out the feeling, without saying the word.',words:['Happy','Proud','Nervous','Frustrated','Excited','Lonely','Grateful','Embarrassed','Calm','Jealous','Hopeful','Disappointed','Surprised','Bored','Confident','Worried','Relieved','Curious','Shy','Annoyed','Brave','Confused','Loved','Silly','Peaceful','Scared','Determined','Left out','Cheerful','Sorry']},
+ together:{name:'Doing things together',hint:'Act out something people do with others.',words:['Sharing lunch','Giving a high five','Helping someone up','Taking turns','Saying sorry','Welcoming a new classmate','Cheering for a friend','Listening carefully','Comforting a friend','Working on a group project','Holding the door','Teaching someone a game','Dancing together','Planning a party','Saying thank you','Inviting someone to play','Sharing an umbrella','Making up after an argument','Passing the ball','Singing together','Cooking with family','Carrying something heavy together','Waiting in a queue','Introducing two friends','Helping with homework','Visiting a grandparent','Clapping for a performance','Asking someone how they are','Tidying up together','Playing tug of war']}};
+function exagg(){
+  var deck='feelings',secs=60,cam=false;
+  app.innerHTML=header('Exaggerades')+'<main class="wrap"><div class="card"><h2 style="font-size:1.2rem">How to play</h2><ol style="margin:.4rem 0 0;padding-left:1.2rem"><li>One player holds the phone on their forehead, screen facing out, sideways.</li><li>Everyone else acts out the word, over the top: exaggerate! No saying the word.</li><li>Guessed it? <b>Tilt the phone down.</b> Want to pass? <b>Tilt it up.</b> (Or tap the bottom or top of the screen.)</li></ol></div>'+
+   '<div class="center"><div class="seg" role="group" aria-label="Deck"><button data-d="feelings" aria-pressed="true">Feelings</button><button data-d="together" aria-pressed="false">Doing things together</button></div>'+
+   '<div class="seg" role="group" aria-label="Round length"><button data-s="60" aria-pressed="true">60 seconds</button><button data-s="90" aria-pressed="false">90 seconds</button></div>'+
+   '<div class="seg"><label class="row" style="justify-content:center"><input type="checkbox" id="cam"> Show the actors with the camera (nothing is saved)</label></div>'+
+   '<div class="seg"><label class="row" style="justify-content:center"><input type="checkbox" id="swap"'+(store.exaggSwap?' checked':'')+'> Swap tilt directions</label></div>'+
+   '<button class="btn" id="go">Start a round</button></div><div id="res"></div></main>';
+  wireHeader();
+  function sel(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(val)));});}
+  document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){deck=b.dataset.d;sel('data-d',deck);};});
+  document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){secs=+b.dataset.s;sel('data-s',secs);};});
+  $('cam').onchange=function(){cam=this.checked;};$('swap').onchange=function(){store.exaggSwap=this.checked;save();};
+  $('go').onclick=function(){Snd.unlock();Sensors.ask(function(){round();});};
+  function round(){
+    var words=DECKS[deck].words.slice().sort(function(){return Math.random()-.5;}),i=0,got=[],passed=[],left=secs,locked=true,base=null,stream=null;
+    var ov=document.createElement('div');ov.className='play';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Exaggerades round');
+    ov.innerHTML='<div class="meta"><span id="sc">0</span><span id="tm">'+secs+'</span></div><div class="word" id="word" aria-live="assertive">Put the phone on your forehead</div><div class="hint" id="hint">'+esc(DECKS[deck].hint)+'</div>'+
+      '<button class="zone t" id="zt" aria-label="Pass">Pass</button><button class="zone b" id="zb" aria-label="Got it">Got it</button><button class="stop" id="stop">End</button>';
+    document.body.appendChild(ov);wake();
+    if(cam&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(s){stream=s;var v=document.createElement('video');v.autoplay=true;v.muted=true;v.playsInline=true;v.srcObject=s;ov.insertBefore(v,ov.firstChild);}).catch(function(){});}
+    var count=3;$('word').textContent='3';Snd.tick();
+    var cd=setInterval(function(){count--;if(count>0){$('word').textContent=count;Snd.tick();}else{clearInterval(cd);locked=false;show();timer=setInterval(function(){left--;$('tm').textContent=left;if(left<=5&&left>0)Snd.tick();if(left<=0)end();},1000);}},900);
+    var timer=null;
+    function show(){if(i>=words.length){words=words.concat(words);} $('word').textContent=words[i];}
+    function act(ok){if(locked)return;locked=true;(ok?got:passed).push(words[i]);ov.classList.add(ok?'ok':'pass');$('word').textContent=ok?'Got it!':'Pass';ok?Snd.ok():Snd.pass();buzz(ok?40:[20,30,20]);$('sc').textContent=got.length;
+      setTimeout(function(){ov.classList.remove('ok','pass');i++;show();setTimeout(function(){locked=false;base=null;},450);},650);}
+    $('zb').onclick=function(){act(true);};$('zt').onclick=function(){act(false);};$('stop').onclick=end;
+    function onKey(e){if(e.key==='ArrowDown')act(true);if(e.key==='ArrowUp')act(false);if(e.key==='Escape')end();}window.addEventListener('keydown',onKey);
+    /* tilting: compare with how the phone was held when the word appeared; sideways phones tilt on the gamma axis */
+    function onTilt(e){if(locked)return;var land=Math.abs((screen.orientation&&screen.orientation.angle)||window.orientation||0)===90;var v=land?e.gamma:e.beta;if(v==null)return;
+      if(base==null){base=v;return;}var d=v-base;if(Math.abs(d)<35)return;var down=d>0;if(land&&((screen.orientation&&screen.orientation.angle)||window.orientation)===-90||(screen.orientation&&screen.orientation.angle===270))down=!down;if(store.exaggSwap)down=!down;act(down);}
+    window.addEventListener('deviceorientation',onTilt);
+    function end(){clearInterval(cd);clearInterval(timer);window.removeEventListener('keydown',onKey);window.removeEventListener('deviceorientation',onTilt);if(stream)stream.getTracks().forEach(function(t){t.stop();});ov.remove();Snd.win();
+      $('res').innerHTML='<div class="card"><h2 style="font-size:1.2rem">'+got.length+' guessed!</h2><p class="note">Guessed: '+(got.map(esc).join(', ')||'none')+'</p><p class="note">Passed: '+(passed.map(esc).join(', ')||'none')+'</p>'+
+        (deck==='feelings'&&got.length?'<p><b>Talk about it:</b> when did you last feel '+esc(got[0].toLowerCase())+'? What helped?</p>':deck==='together'&&got.length?'<p><b>Talk about it:</b> when did someone last do “'+esc(got[0].toLowerCase())+'” for you? How did it feel?</p>':'')+'</div>';
+      $('go').focus();}
+    onLeave(function(){if(document.body.contains(ov))end();});
+  }
+}
+
+/* ---------- 4. Tilt and Count ---------- */
+function maze(){
+  var level='easy',score=0;
+  app.innerHTML=header('Tilt and Count')+'<main class="wrap"><div class="center"><div class="seg" role="group" aria-label="Level"><button data-l="easy" aria-pressed="true">Adding to 10</button><button data-l="mid" aria-pressed="false">Adding and taking to 20</button><button data-l="hard" aria-pressed="false">Times tables</button></div>'+
+    '<p class="q" id="q" aria-live="polite"></p></div><canvas class="maze" id="cv" width="600" height="600" role="img" aria-label="A tilting board with four answers in the corners"></canvas>'+
+    '<div class="center"><p class="note">Tilt your phone to roll the ball into the right answer. On a computer, use the arrow keys, or drag the ball.</p><p><b>Score: <span id="score">0</span></b></p><button class="btn soft" id="tilt">Use tilt</button></div></main>';
+  wireHeader();
+  var cv=$('cv'),g=cv.getContext('2d'),W=600,ball={x:300,y:300,vx:0,vy:0,r:22},ax=0,ay=0,keys={},answers=[],correct=0,cooldown=0,raf=0;
+  var walls=[[170,280,260,24],[340,296,90,24],[288,150,24,90],[288,360,24,90]];
+  var css=getComputedStyle(document.documentElement);
+  function sel(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(val)));});}
+  document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){level=b.dataset.l;sel('data-l',level);newQ();};});
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function newQ(){var a,b,ans,text;
+    if(level==='easy'){a=rnd(1,9);b=rnd(1,10-a);ans=a+b;text=a+' + '+b;}
+    else if(level==='mid'){if(Math.random()<.5){a=rnd(2,15);b=rnd(1,20-a);ans=a+b;text=a+' + '+b;}else{a=rnd(5,20);b=rnd(1,a);ans=a-b;text=a+' − '+b;}}
+    else{a=rnd(2,12);b=rnd(2,12);ans=a*b;text=a+' × '+b;}
+    var set=[ans];while(set.length<4){var w=ans+rnd(-5,5);if(w>=0&&set.indexOf(w)<0)set.push(w);}set.sort(function(){return Math.random()-.5;});
+    answers=set.map(function(v,i){return {v:v,x:i%2?W-80:80,y:i<2?80:W-80};});correct=ans;$('q').textContent=text+' = ?';ball.x=300;ball.y=300;ball.vx=ball.vy=0;cooldown=30;}
+  function draw(){var ink=css.getPropertyValue('--ink').trim()||'#1f3a35',sage=css.getPropertyValue('--sage').trim()||'#3f7f6e',soft=css.getPropertyValue('--sage-soft').trim()||'#dcefe9';
+    g.clearRect(0,0,W,W);g.fillStyle=soft;walls.forEach(function(w){g.beginPath();g.roundRect?g.roundRect(w[0],w[1],w[2],w[3],10):g.rect(w[0],w[1],w[2],w[3]);g.fill();});
+    answers.forEach(function(a){g.beginPath();g.arc(a.x,a.y,58,0,7);g.fillStyle='rgba(231,183,95,.25)';g.fill();g.lineWidth=4;g.strokeStyle='#e7b75f';g.stroke();g.fillStyle=ink;g.font='800 44px ui-rounded,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(a.v,a.x,a.y);});
+    g.beginPath();g.arc(ball.x,ball.y,ball.r,0,7);g.fillStyle=sage;g.fill();g.beginPath();g.arc(ball.x-7,ball.y-7,6,0,7);g.fillStyle='rgba(255,255,255,.6)';g.fill();}
+  function step(){
+    var kx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),ky=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
+    ball.vx=(ball.vx+(ax+kx*.6))*.97;ball.vy=(ball.vy+(ay+ky*.6))*.97;
+    var nx=ball.x+ball.vx,ny=ball.y+ball.vy,r=ball.r;
+    if(nx<r){nx=r;ball.vx*=-.5;}if(nx>W-r){nx=W-r;ball.vx*=-.5;}if(ny<r){ny=r;ball.vy*=-.5;}if(ny>W-r){ny=W-r;ball.vy*=-.5;}
+    walls.forEach(function(w){var cx=Math.max(w[0],Math.min(nx,w[0]+w[2])),cy=Math.max(w[1],Math.min(ny,w[1]+w[3]));var dx=nx-cx,dy=ny-cy;if(dx*dx+dy*dy<r*r){if(Math.abs(dx)>Math.abs(dy)){nx=cx+(dx>0?r:-r);ball.vx*=-.5;}else{ny=cy+(dy>0?r:-r);ball.vy*=-.5;}}});
+    ball.x=nx;ball.y=ny;
+    if(cooldown>0)cooldown--;else answers.forEach(function(a){var dx=ball.x-a.x,dy=ball.y-a.y;if(dx*dx+dy*dy<48*48){
+      if(a.v===correct){score++;$('score').textContent=score;Snd.ok();buzz(40);toast('Yes! '+$('q').textContent.replace('?',correct));newQ();}
+      else{Snd.pass();buzz([20,30,20]);ball.vx=-dx*.25;ball.vy=-dy*.25;cooldown=25;toast('Not that one. Try again!');}}});
+    draw();raf=requestAnimationFrame(step);}
+  function kd(e){if(e.key.indexOf('Arrow')===0){keys[e.key]=true;e.preventDefault();}}function ku(e){keys[e.key]=false;}
+  window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+  var dragging=false;cv.addEventListener('pointerdown',function(e){dragging=true;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){if(!dragging)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*W;ball.vx=(x-ball.x)*.2;ball.vy=(y-ball.y)*.2;});
+  cv.addEventListener('pointerup',function(){dragging=false;});
+  $('tilt').onclick=function(){Sensors.ask(function(ok){if(!ok){toast('No tilt sensor here: use the arrow keys or drag.');return;}toast('Tilt to roll!');
+    Sensors.on('deviceorientation',function(e){if(e.gamma==null)return;ax=Math.max(-1,Math.min(1,e.gamma/30))*.7;ay=Math.max(-1,Math.min(1,(e.beta-20)/30))*.7;});});};
+  onLeave(function(){cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);});
+  newQ();step();window.__maze={answers:function(){return answers;},correct:function(){return correct;},ball:ball,score:function(){return score;}};
+}
+
+/* ---------- 5. Kindness Dice ---------- */
+var KIND=[['😊','Smile and say good morning to three people.'],['🙏','Thank someone by name for something they did.'],['🤝','Invite someone to join your game or group.'],['👂','Ask a friend how they are, and really listen.'],['✍️','Write a kind note and leave it for someone.'],['🧹','Help tidy up without being asked.'],
+ ['🌟','Tell someone one thing they are good at.'],['📚','Help a classmate with something they find hard.'],['🍎','Share something: a snack, a pencil, or your time.'],['🚪','Hold the door for someone.'],['🌱','Do one small thing to care for nature today.'],['💬','Say sorry, or forgive someone, for something small.'],
+ ['🎨','Make something to cheer someone up.'],['👵','Do something kind for an older person at home.'],['🙋','Offer to help your teacher or family with a job.'],['🤗','Check on someone who seems alone.'],['🎉','Celebrate a friend’s success, however small.'],['🧘','Be kind to yourself: take three slow breaths when things are hard.']];
+var FROT={1:'rotateX(0deg) rotateY(0deg)',2:'rotateY(-90deg)',3:'rotateX(-90deg)',4:'rotateX(90deg)',5:'rotateY(90deg)',6:'rotateY(180deg)'};
+function kind(){
+  var t=today(),done=store.kind[t]||0,spins=0,current=null;
+  app.innerHTML=header('Kindness Dice')+'<main class="wrap"><div class="center"><p class="note">Start the day with a kindness challenge. Shake the phone, or tap the dice.</p></div>'+
+    '<div class="tray" id="tray" role="button" tabindex="0" aria-label="Roll the kindness dice"><div class="cube" id="cube" aria-hidden="true">'+[1,2,3,4,5,6].map(function(f){return '<div class="face f'+f+'">🎲</div>';}).join('')+'</div></div>'+
+    '<p class="challenge" id="ch" aria-live="polite">Roll to get today’s challenge</p><div class="row" style="justify-content:center"><button class="btn" id="roll">Roll</button><button class="btn soft" id="did" disabled>We did it!</button><button class="btn ghost" id="shake">Shake to roll</button></div>'+
+    '<div class="card center"><p style="margin:0">Kind acts today: <b class="big" id="count" style="display:block;color:var(--sage)">'+done+'</b></p><p class="note">Counted on this phone only, with no names. A class can share one phone.</p></div></main>';
+  wireHeader();
+  var cube=$('cube');
+  function roll(){Snd.unlock();Snd.rattle();buzz(30);var face=1+Math.floor(Math.random()*6),pick;do{pick=KIND[Math.floor(Math.random()*KIND.length)];}while(pick===current);current=pick;   // never the same challenge twice in a rowspins+=2;
+    cube.querySelectorAll('.face').forEach(function(f,i){f.textContent=(i+1===face)?pick[0]:'🎲';});
+    cube.style.transform=FROT[face]+(REDUCED?'':' rotateX('+(360*spins)+'deg) rotateY('+(360*(spins+1))+'deg)');
+    $('ch').textContent='…';setTimeout(function(){$('ch').textContent=pick[1];$('did').disabled=false;Snd.chime();},REDUCED?100:1100);}
+  $('roll').onclick=roll;$('tray').onclick=roll;$('tray').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();roll();}};
+  $('did').onclick=function(){store.kind[t]=(store.kind[t]||0)+1;save();$('count').textContent=store.kind[t];$('did').disabled=true;Snd.win();buzz([40,40,80]);toast('Wonderful. Kindness counted!');};
+  $('shake').onclick=function(){Sensors.ask(function(ok){if(!ok){toast('No motion sensor here: tap the dice instead.');return;}toast('Shake the phone to roll!');var last=0,prev=null;
+    Sensors.on('devicemotion',function(e){var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(prev){var d=Math.abs(a.x-prev.x)+Math.abs(a.y-prev.y)+Math.abs(a.z-prev.z),now=Date.now();if(d>25&&now-last>1500){last=now;roll();}}prev={x:a.x,y:a.y,z:a.z};});});};
+}
+
+/* ---------- routing ---------- */
+var ROUTES={breathe:breathe,steps:steps,exagg:exagg,maze:maze,kind:kind};
+function route(){leave();var h=location.hash.slice(1);(ROUTES[h]||home)();window.scrollTo(0,0);var f=document.querySelector('h1');if(f&&h){f.setAttribute('tabindex','-1');f.focus();}}
+window.addEventListener('hashchange',route);
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
+window.__pw={store:function(){return store;}};
+route();
+})();
+</script>
+</body>
+</html>
