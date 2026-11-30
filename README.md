@@ -1,6 +1,6 @@
 # Phygital Wellness
 
-Six calm, playful activities that use a phone’s sensors, for anyone from children to grandparents. Free, offline, no accounts,
+Seven calm, playful activities that use a phone’s sensors, for anyone from children to grandparents. Free, offline, no accounts,
 and nothing leaves the phone. Built with ImpactShala’s mission in mind: children’s learning, wellbeing and belonging.
 
 | Activity | What you do | Sensor | On a computer |
@@ -11,6 +11,7 @@ and nothing leaves the phone. Built with ImpactShala’s mission in mind: childr
 | **Tilt and Count** | Tilt to roll a ball into the right answer: adding to 10, adding and taking away to 20, or times tables. | Tilt | Arrow keys, or drag the ball |
 | **Kindness Dice** | Shake to roll the day’s kindness challenge, then count each kind act done. | Shake | Tap the dice |
 | **Quiet Critters** | Keep the room quiet so a sleeping animal stays asleep. Choose from 16 animals (light sleepers wake more easily), count down from a set time or count up to the quietest stretch, and set the loudness threshold. Each animal has a fact about its hearing or sleep. | Microphone, as a sound level meter (approximate; phones aren’t calibrated) | The same, with a laptop microphone |
+| **Bubble Wand** | Wave to blow bubbles, like a real wand: **wave slowly** for one giant bubble that floats off when you stop, **side to side** for a ribbon of bubbles, **up and down** for big wobbly ones, **in a circle** for a swirl (warm colours clockwise, cool anticlockwise), and **shake** for foam. Tap a bubble to pop it. The gesture is recognised from about a second of movement: its strength, direction, back-and-forth rhythm and turning. Grew from *Bubble Wand*, a 2020 Classroom of the Future concept. | Motion sensors | Wave the mouse, or use the arrow keys, across the bubbles |
 
 ## Privacy and safeguarding
 - Nothing is sent anywhere: no analytics, accounts or uploads. Progress (steps, breaths, kind acts) is kept in the browser on that phone.
@@ -28,3 +29,7 @@ appear at https://aibenar.dev/Phygital-Wellness/. Sensors and the microphone nee
 ## Name
 Before investing in the name, search the UK IPO and WIPO trade mark registers. “Phygital” is a common marketing word, so a name built
 from two everyday words may be hard to register.
+
+
+## Tests
+`pip install pytest playwright && python -m playwright install chromium && pytest -q tests`: Bubble Wand's gestures (fed in as motion-sensor readings at 60 a second), both swirl directions, the giant bubble, finger waving, popping, fitting a phone screen, and accessibility in light and dark.
