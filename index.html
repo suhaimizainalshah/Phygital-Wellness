@@ -40,6 +40,8 @@ a{color:var(--sage)}
 .btn.soft{background:var(--sage-soft);color:var(--ink);box-shadow:none}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .btn:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+.installbar{margin:.9rem 0 0}
 .btn:focus-visible,.tile:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .wrap{max-width:46rem;margin:0 auto;padding:.5rem 1rem 2rem}
 .act{display:flex;flex-direction:column;min-height:calc(100dvh - 3.6rem);padding-bottom:.8rem}
@@ -204,12 +206,17 @@ var MODULES=[
 function header(title){return '<header class="top"><button class="back" id="back" aria-label="Back to all activities">←</button><h1>'+esc(title)+'</h1><div class="sp"><button class="iconbtn" id="snd" aria-pressed="'+(!store.sound)+'" aria-label="'+(store.sound?'Turn sound off':'Turn sound on')+'">'+(store.sound?'🔈':'🔇')+'</button></div></header>';}
 function wireHeader(){$('back').onclick=function(){location.hash='';};var s=$('snd');s.onclick=function(){store.sound=!store.sound;save();s.textContent=store.sound?'🔈':'🔇';s.setAttribute('aria-pressed',String(!store.sound));s.setAttribute('aria-label',store.sound?'Turn sound off':'Turn sound on');if(store.sound){Snd.unlock();Snd.pop();}};}
 function home(){
-  app.innerHTML='<main class="wrap"><div class="hero"><svg viewBox="0 0 400 345" class="tree" style="width:9rem" aria-hidden="true">'+treeSVG(0.8)+'</svg><h1>Phygital Wellness</h1><p>Seven calm, playful activities that use your phone: breathe, move, play together, be kind and be quiet. Free, with no accounts, and nothing leaves your phone.</p></div>'+
+  app.innerHTML='<main class="wrap"><div class="hero"><svg viewBox="0 0 400 345" class="tree" style="width:9rem" aria-hidden="true">'+treeSVG(0.8)+'</svg><h1>Phygital Wellness</h1><p>Seven calm, playful activities that use your phone: breathe, move, play together, be kind and be quiet. Free, with no accounts, and nothing leaves your phone.</p><p class="installbar"><button class="btn" id="installbtn" hidden>Install app</button><span class="note" id="installhint" hidden>On iPhone: tap Share, then Add to Home Screen.</span></p></div>'+
     '<div class="tiles">'+MODULES.map(function(m){return '<button class="tile" data-go="'+m[0]+'"><span class="ic" style="background:'+m[5]+'" aria-hidden="true">'+m[1]+'</span><span><b>'+m[2]+'</b><span>'+m[3]+'</span><small>'+m[4]+'</small></span></button>';}).join('')+'</div>'+
     '<div class="card"><h2 style="font-size:1.1rem">Good to know</h2><p class="note">Made for phones: shaking, tilting and step counting use its motion sensors. On a computer, each activity has buttons or keys instead. The microphone and camera are used only while you play, and nothing is recorded or sent anywhere.</p>'+
     '<p class="note">For classrooms: one teacher’s phone is enough for most activities. Never film children without the school’s permission.</p></div>'+
     '<footer>Phygital Wellness · an <a href="https://aibenar.dev/">AI Benar</a> project · pairs well with <a href="https://aibenar.dev/brain-boost-timer/">Brain Boost Timer (BBT)</a></footer></main>';
   document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){Snd.unlock();location.hash=b.dataset.go;};});
+  var ib=document.getElementById('installbtn'),ih=document.getElementById('installhint');
+  if(ib){var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+    if(!standalone){if(window.__pwDeferred){ib.hidden=false;}else if(ios){ih.hidden=false;}}
+    ib.onclick=function(){var d=window.__pwDeferred;if(!d)return;d.prompt();d.userChoice.then(function(c){if(c.outcome==='accepted'){window.__pwDeferred=null;ib.hidden=true;}});};}
 }
 function treeSVG(scale){
   return '<g class="sway"><path d="M190 330 C188 270 186 230 176 200 L224 200 C214 230 212 270 210 330 Z" fill="#8a6a4a"/>'+
@@ -635,6 +642,8 @@ var ROUTES={breathe:breathe,steps:steps,exagg:exagg,maze:maze,kind:kind,quiet:qu
 function route(){leave();var h=location.hash.slice(1);(ROUTES[h]||home)();window.scrollTo(0,0);var f=document.querySelector('h1');if(f&&h){f.setAttribute('tabindex','-1');f.focus();}}
 window.addEventListener('hashchange',route);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwDeferred=e;var ib=document.getElementById('installbtn');if(ib)ib.hidden=false;});
+window.addEventListener('appinstalled',function(){window.__pwDeferred=null;var ib=document.getElementById('installbtn');if(ib)ib.hidden=true;});
 window.__pw={store:function(){return store;}};
 route();
 })();
