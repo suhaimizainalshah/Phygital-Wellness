@@ -1,7 +1,7 @@
 {
   "name": "Phygital Wellness",
   "short_name": "Wellness",
-  "description": "Breathe, move, play together and be kind: five activities that use your phone's sensors.",
+  "description": "Breathe, move, play together and be kind: seven activities that use your phone's sensors.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
