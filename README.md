@@ -33,3 +33,6 @@ from two everyday words may be hard to register.
 
 ## Tests
 `pip install pytest playwright && python -m playwright install chromium && pytest -q tests`: Bubble Wand's gestures (fed in as motion-sensor readings at 60 a second), both swirl directions, the giant bubble, finger waving, popping, fitting a phone screen, and accessibility in light and dark.
+
+## Licence
+This project is licensed under the MIT licence — see `LICENSE`. The Global Goals facts are paraphrased from the official UN targets, as noted under Accuracy above.
